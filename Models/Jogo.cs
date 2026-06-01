@@ -1,0 +1,22 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection.Emit;
+using System.Security.Cryptography.X509Certificates;
+using System.Threading.Tasks;
+using CopaHAS.Models;
+
+namespace CopaApi.Models
+{
+    public class Jogo
+    {
+        public int Id { get; set; }
+        public DateTime DataHora { get; set; }   
+        public int EstadioId { get; set; }//FK
+        public Estadio EstadioIdNavegacao { get; set; }
+
+        //N:N
+        public List<JogoSelecao> JogoSelecoes { get; set; } =
+        new List<JogoSelecao>{};
+    }
+}    
